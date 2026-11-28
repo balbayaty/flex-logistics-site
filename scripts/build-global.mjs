@@ -12,6 +12,12 @@ const requiredAssets = [
   'assets/global.js',
   'assets/global-map.css',
   'assets/global-map.js',
+  'assets/shipment-planner.css',
+  'assets/shipment-planner.js',
+  'assets/precision.css',
+  'assets/precision.js',
+  'assets/visuals/road-freight-v2.webp',
+  'assets/visuals/port-freight-v2.webp',
   'assets/world-countries.json',
   'assets/fonts/LICENSES.txt',
   'assets/flex-official-logo.svg',
@@ -47,6 +53,11 @@ if (html.split(marker).length !== 2) throw new Error('index.html must contain ex
 const map = readFileSync(requireRegularFile('partials/global-map.html'), 'utf8');
 if (!map.trim()) throw new Error('The global map partial is empty.');
 html = html.replace(marker, () => map);
+const plannerMarker = '<!-- SHIPMENT_PLANNER -->';
+if (html.split(plannerMarker).length !== 2) throw new Error('index.html must contain exactly one SHIPMENT_PLANNER marker.');
+const planner = readFileSync(requireRegularFile('partials/shipment-planner.html'), 'utf8');
+if (!planner.trim()) throw new Error('The shipment planner partial is empty.');
+html = html.replace(plannerMarker, () => planner);
 if (!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
   throw new Error('The concept homepage must explicitly declare noindex.');
 }

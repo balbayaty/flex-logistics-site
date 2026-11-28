@@ -1,0 +1,33 @@
+<section class="shipment-planner" id="shipment-planner" aria-labelledby="shipmentPlannerTitle">
+  <div class="shell">
+    <div class="sp-heading">
+      <div><div class="eyebrow" data-sp-text="eyebrow">03 / SHIPMENT PLANNING</div><h2 id="shipmentPlannerTitle" data-sp-text="title">See the work behind your shipment.</h2></div>
+      <p data-sp-text="intro">Choose a shipment profile. Explore the inputs, responsibilities and confirmation points at each stage.</p>
+    </div>
+    <div class="sp-workspace">
+      <div class="sp-route-band">
+        <div class="sp-route-label"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span data-sp-text="route">PLANNING ROUTE</span></div>
+        <div class="sp-route-values"><strong id="spOrigin">Saudi Arabia</strong><span class="sp-route-arrow" aria-hidden="true"></span><strong id="spDestination">China</strong></div>
+        <span class="sp-mode" id="spMode">Transport options</span>
+      </div>
+      <div class="sp-controls">
+        <fieldset class="sp-scenario"><legend data-sp-text="scenario">Shipment scenario</legend><div class="sp-scenario-buttons"><button type="button" data-sp-scenario="export" aria-pressed="true" data-sp-text="export">Export</button><button type="button" data-sp-scenario="import" aria-pressed="false" data-sp-text="import">Import</button><button type="button" data-sp-scenario="domestic" aria-pressed="false" data-sp-text="domestic">Domestic</button></div></fieldset>
+        <label class="sp-cargo-select"><span data-sp-text="cargo">Cargo profile</span><select id="spCargo"><option value="general" data-sp-text="general">General cargo</option><option value="chemical" data-sp-text="chemical">Chemical products</option><option value="dg" data-sp-text="dg">Dangerous goods</option></select></label>
+        <div class="sp-play-control"><button class="sp-play" id="spPlay" type="button" aria-pressed="false"><span class="sp-play-symbol" aria-hidden="true"></span><span id="spPlayText">Play sequence</span></button><span id="spMotionNote" class="sp-motion-note">Manual selection is always available.</span></div>
+      </div>
+      <div class="sp-stage-rail" id="spStageRail" role="tablist" aria-label="Shipment planning stages"></div>
+      <div class="sp-stage-panel" id="spStagePanel" role="tabpanel" tabindex="0">
+        <div class="sp-stage-summary"><div class="sp-stage-number"><span id="spStageNumber" aria-hidden="true">01</span><small id="spStageCount">STAGE 01 / 06</small></div><div class="sp-stage-description"><span class="sp-stage-kicker" data-sp-text="stagePurpose">STAGE PURPOSE</span><h3 id="spStageTitle">Review the cargo</h3><p id="spStagePurpose"></p></div></div>
+        <div class="sp-stage-details">
+          <div class="sp-detail sp-inputs"><h4><svg class="icon" aria-hidden="true"><use href="#i-cargo"/></svg><span data-sp-text="inputs">Required inputs</span></h4><ul id="spInputs"></ul></div>
+          <div class="sp-detail"><h4><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span data-sp-text="responsible">Responsible parties</span></h4><p id="spResponsible"></p></div>
+          <div class="sp-detail sp-gate"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-sp-text="gate">Confirmation point</span></h4><p id="spGate"></p></div>
+        </div>
+      </div>
+      <div class="sp-cargo-review"><div class="sp-cargo-review-title"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><span data-sp-text="cargoReview">CARGO REVIEW</span><strong id="spCargoReviewTitle">General cargo</strong></div></div><ul id="spCargoConsiderations"></ul></div>
+      <div class="sp-footer"><div class="sp-step-actions"><button type="button" id="spPrevious"><svg class="icon sp-previous-icon" aria-hidden="true"><use href="#i-right"/></svg><span data-sp-text="previous">Previous</span></button><span id="spPosition">1 / 6</span><button type="button" id="spNext"><span data-sp-text="next">Next</span><svg class="icon sp-next-icon" aria-hidden="true"><use href="#i-right"/></svg></button></div><button class="sp-enquiry" id="spEnquiry" type="button"><span data-sp-text="usePlan">Use this plan in my enquiry</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    </div>
+    <p class="sp-note" data-sp-text="note">Illustrative planning sequence. Required documents, cargo acceptance and responsibilities are confirmed for the specific shipment.</p>
+    <div class="sr-only" id="spAnnouncement" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</section>

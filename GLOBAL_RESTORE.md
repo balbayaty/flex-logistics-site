@@ -48,3 +48,7 @@ No restore or alias change is executed by this document.
 `npm run build` runs `scripts/build-global.mjs`, which assembles an allowlisted `dist` directory. The repository root is not the public output. Legacy legal pages, AI crawler files, internal audit material, source scripts and backup documentation are excluded. Keep the preview's `noindex` policy until a separately approved public launch.
 
 The new content-security policy permits framing only by the same origin so the optional review page can display responsive previews. It does not permit third-party framing. Scripts are local files; inline scripts are not enabled. Assets use a one-hour cache because their URLs are not content hashed.
+
+## Precision edition: additional preserved version
+
+Before the second design pass, commit `0a77c40208eaa7b7e34acbf80fb51df8b492a567` was preserved in branch `backup/global-edition-v1-2026-11-28`. Its immutable preview is https://flex-continuity-in-motion-k9o8za9j1-basheers-projects-f8162050.vercel.app/ . Both that version and the original baseline above remain available. The active redesign branch continues in draft review #5.
