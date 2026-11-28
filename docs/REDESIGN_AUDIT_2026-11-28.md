@@ -1,55 +1,14 @@
-# FLEX Saudi global redesign — independent source / DOM review
+# FLEX Saudi global redesign — assessment and verification
 
-Date: 28 November 2026. Working tree: `/workspace/scratch/72d0effbd2b6/flex-site` on `concept/saudi-global-trade-2026-11-28`.
+Date: 28 November 2026 (Saudi Arabia). Branch: `concept/saudi-global-trade-2026-11-28`.
 
-## Scope
+## Assessment
 
-Reviewed the replacement homepage, `assets/global.css`, `assets/global.js`, map implementation, build allowlist and recovery/configuration documents. Ran a combined-page JSDOM regression script at `/workspace/scratch/72d0effbd2b6/map-test/test-integrated.cjs`. Native dialogs, observers, clipboard and canvas were stubbed for DOM logic checks. These tests do not establish rendered layout, real browser focus trapping, Canvas appearance, network performance, clipboard permissions or email-client behavior. Parent handles live cloud-browser validation.
+The original concept scores **56/100** against the revised worldwide import/export and graphics brief. The redesign scores **84/100**, rounded from **83.72**, using the same 13 weighted dimensions. These are professional reviewer judgments, not Lighthouse results, measured conversion uplift, a penetration test or a WCAG certificate.
 
-## Integrated test result
+An independent source/DOM review established the rubric. The parent then verified the deployed design and interactions in Chromium. Performance, accessibility and commercial ratings remain conservative because field measurements, physical-device tests, independent screen-reader checks and an operational lead pipeline are outside the completed preview.
 
-The audit agent's initial run produced **22 passed, 1 failed**, with no captured runtime errors. The parent then fixed the receiver, translation and control-state findings and reran the same combined harness: **23/23 passed**, with an empty untranslated-static-text report. The parent handles cloud-browser validation separately.
-
-Passing coverage:
-
-- Local world geometry renders 176 country features and the world market list.
-- Map export/import origin and destination flow correctly into enquiry fields.
-- A prepared enquiry is visible and the copied text exactly equals that summary.
-- Field edits invalidate the old summary and disable Copy/Open email.
-- Regeneration uses the edited values.
-- Switching to storage excludes the destination from validation and output.
-- Switching back to transport requires the destination.
-- Whitespace-only required values are rejected.
-- Language changes invalidate previous summaries and apply RTL.
-- Arabic headings and map-prefilled locations are Arabic.
-- Arabic service dialog and service-enquiry notes are localized.
-- Capability tabs support ArrowRight, End and reversed RTL arrow order with roving focus and panel visibility.
-- Following the map agent's integration fix, global pause/resume reaches map state.
-- Every declared `data-i18n` string has an Arabic translation.
-
-Resolved failing case: the receiver previously used raw `mode`, `market` and `direction` IDs. The map now supplies localized `modeLabel`, `marketLabel` and `directionLabel`, and the main receiver uses them.
-
-## Priority integration issues reported
-
-1. Site-wide motion initially did not reach the map/globe. Map agent fixed the map listener and canvas response. Reverse sync still needs the main UI to listen without re-emitting: map Pause should update body animation class and footer control label/state as well.
-2. Use localized map payload labels in enquiry notes.
-3. Translate remaining static illustrations and labels: ORIGIN/DESTINATION; DOCUMENTS/FREIGHT/CUSTOMS/DISTRIBUTION; four process stage labels; ROAD FREIGHT / INTEGRATED LOGISTICS / INDUSTRIAL & CHEMICAL section captions.
-4. Translate navigation/group ARIA labels and photograph alternative text where appropriate.
-5. `closeMenu()` should also reset its localized accessible label; language changes should reflect whether it is open.
-6. Verify the font pass resolves the referenced `manrope-latin.woff2` and `arabic.woff2` paths. At first review only TTF downloads were present. This is in-progress work, not a conclusion that the completed deployment will fail.
-7. If the review page adds separate CSS/JS, add those files to the explicit build allowlist.
-
-## Content/publication boundary
-
-The new build uses an explicit reviewed `dist/` output rather than serving the repository root. The audit agent inspected the actual built tree: **17 public files, no forbidden legacy/source/restore files, and all four local WOFF references resolve**. Only three explicitly listed WH36 photos are copied. The sole missing local reference at that point was the in-progress `/review.html`; rebuild after it is added. Deployed 404s still need confirmation in the live preview.
-
-The parent reports the earlier integration findings resolved: localized map payloads, bidirectional motion state, static diagram/process labels, ARIA and photo alternate text, menu label state and local fonts. No further source-level showstopper was identified after those corrections. Optional tests were stopped once the specific risks were covered.
-
-## Provisional post-change scorecard
-
-The same baseline rubric produces **83.72/100, rounded to 84/100**, as a source/DOM-stage estimate after the integration fixes. It remains conditional on live rendering checks and the completed review-page build. Do not report this as a measured score, a completed browser audit or a 90+ enterprise certification. Visual/mobile scores are provisional because this audit agent has not rendered the new site. Conversion remains below other categories because enquiry delivery is still copy/mailto rather than an integrated lead pipeline.
-
-| Dimension | Weight | Baseline | Provisional redesign |
+| Dimension | Weight | Original | Redesign |
 |---|---:|---:|---:|
 | Visual direction and hierarchy | 12% | 56 | 82 |
 | Photography and graphic composition | 8% | 50 | 79 |
@@ -65,5 +24,48 @@ The same baseline rubric produces **83.72/100, rounded to 84/100**, as a source/
 | Content governance/publication hygiene | 5% | 35 | 90 |
 | Maintainability/recovery | 4% | 60 | 86 |
 
-Main gains: world geography and reversible Saudi-centric direction, a coherent graphics system, locally prepared enquiry integrity, local assets, explicit output boundary and durable recovery. Remaining score limits: concept-level commercial proof, no enquiry backend, no field performance data, no independent screen-reader conformance review, map labels still relatively small, and no completed launch approval.
+## Completed browser checks
 
+The initial deployed revision was `d7bedfa77d1f781e63fea58f424d675ba7f48965`, at `https://flex-continuity-in-motion-c1lwf4dt6-basheers-projects-f8162050.vercel.app/`. The final polish revision supersedes it on the same redesign branch; obtain the latest preview from its pull request or Vercel deployment metadata.
+
+- Inspected the desktop hero, world map, warehouse composition, service illustrations, digital concept and enquiry dialogs.
+- Used the actual page in same-origin responsive frames at **360, 390, 768 and 1280 CSS pixels**. Document scroll width equaled client width at every checked width: 345, 375, 753 and 1265 pixels respectively, after browser scrollbar space. No horizontal document overflow was observed. These are browser frame checks, not physical-phone emulation.
+- At 360 pixels, mobile menu opened and its anchor action closed it correctly. Arabic changed both `lang` and `dir`; the page remained within its viewport.
+- Selected **Imports**, **Brazil** and **Plan this connection**. Verified origin Brazil and destination Saudi Arabia in both English and Arabic.
+- Prepared a test enquiry, copied the real browser clipboard result and verified it matched the displayed summary. Editing the cargo invalidated that summary and disabled the stale copy/email actions.
+- Verified a fully Arabic brief on the narrow layout, including Arabic route names and planning context. The dialog itself had no horizontal overflow.
+- Selected the Move and Connect service tabs, opened transport and digital detail dialogs, and closed them with Escape. Warehouse enquiry selected storage and hid the destination requirement.
+- Road filtering showed UAE, Kuwait, Bahrain, Qatar, Oman, Jordan and Iraq; it did not imply a road route to overseas markets.
+- Footer Pause synchronized the map Pause state. Local fonts loaded, and no broken images were observed. No site-origin warning/error appeared in the inspected log sample; unrelated browser-extension metadata errors were excluded.
+
+## Defects caught and corrected
+
+- The globe originally closed horizon-crossing polygon fragments with a chord, causing a wedge over northern Eurasia. Geography now uses a cached inverse-orthographic projection from the same local Natural Earth polygons. Animated routes are separate. The map agent checked projection round-trips over 8,019 visible points; final browser review confirms the rendered outcome separately.
+- Local font files do not include every decorative Unicode arrow/pause character. Interface arrows now use SVG paths or CSS geometry. Translated text stays outside icon markup so language replacement cannot delete the icon.
+- Earlier integration findings were resolved: localized map enquiry payloads, bidirectional motion state, Arabic illustration/process labels, alternate text and menu-state labels, and stale-summary invalidation.
+- The explicit root cache rule now matches `/`; local-only font/style policy removes unused Google font origins.
+
+## DOM and build checks
+
+**14 map checks** and **23 integrated checks** passed. JSDOM substitutes observers, native dialogs, canvas and clipboard for logic checks; actual browser checks above complement those substitutes. Tests cover market selection, reversal of route fields, required-field validation, storage/transport switching, regenerated summaries, translation coverage, keyboard tab order and motion synchronization. No untranslated declared static strings or captured initialization errors remained.
+
+`npm run build` assembles two pages and 15 allowlisted assets, plus robots instructions. It requires no runtime framework or third-party build dependency. All four WOFF references resolve.
+
+## Deployed output and recovery verification
+
+The HTTP check covered **18 intended URLs**, all returning 200, including pages, fonts, geography, logo, scripts/styles and the three archive photographs. Six legacy/internal paths returned **404**, independently checked with HTTP and the Vercel connector:
+
+- `/README.md`
+- `/privacy.html`
+- `/llms.txt`
+- `/GLOBAL_RESTORE.md`
+- `/docs/BASELINE_AUDIT_2026-11-28.md`
+- `/scripts/build-global.mjs`
+
+Observed headers include CSP, noindex, HSTS, nosniff, referrer policy and permissions policy. Review-page cache policy is no-store; assets cache for one hour. A minor root no-store mismatch found in the first deployment was corrected before the final release.
+
+The original alias and immutable original deployment returned identical HTML, SHA-256 `fe3950a5bbad7f6f6f568504b54703a12dc796291712e0198cbfc3f012f69132`. Both retained the original continuity script. The backup branch resolves exactly to `cfd1b467d360a2db407aaba95f3524c7e95e18d0`. The redesign is deployed separately; the original concept alias and official FLEX domain remain unchanged.
+
+## Remaining commercial limits
+
+The map illustrates planning connections, not live traffic, published carrier schedules or overseas FLEX offices. Enquiries are prepared locally for user-controlled copy/email; no CRM, live rate, booking or tracking backend is connected. Photos remain archive material showing historical site conditions. Current photography and commercial proof, confirmed service coverage, an owned enquiry pipeline and field experience measurements are the next improvements that would justify a higher score.
