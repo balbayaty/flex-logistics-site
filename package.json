@@ -2,17 +2,12 @@
   "name": "flex-logistics-site",
   "version": "1.0.0",
   "private": true,
-  "description": "FLEX Logistics Saudi Arabia—static corporate design concept preview",
+  "description": "FLEX Logistics Saudi Arabia — global trade website design preview",
   "homepage": "https://scsflex.com/",
   "scripts": {
-    "dev": "npx --yes serve@latest -l 8090 .",
-    "preview": "npx --yes serve@latest -l 8090 .",
-    "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/tailwind.css --minify",
-    "watch:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/tailwind.css --watch",
-    "build:sri": "node ./scripts/compute-sri.mjs",
-    "build": "npm run build:css && npm run build:sri",
-    "validate:html": "npx --yes html-validate@latest \"./*.html\"",
-    "lighthouse": "npx --yes lighthouse@latest http://localhost:8090/ --output=html --output-path=./.lighthouse.html --view"
+    "dev": "npm run build && python3 -m http.server 8090 --directory dist",
+    "preview": "python3 -m http.server 8090 --directory dist",
+    "build": "node scripts/build-global.mjs"
   },
   "license": "UNLICENSED",
   "engines": {

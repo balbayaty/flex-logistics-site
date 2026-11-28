@@ -1,0 +1,31 @@
+<section class="trade-section" id="network" aria-labelledby="tradeHeading">
+  <div class="trade-shell">
+    <div class="trade-heading-row">
+      <div><p class="trade-eyebrow"><span></span><span data-trade-i18n="eyebrow">A SAUDI PERSPECTIVE. A WORLD OF POSSIBILITIES.</span></p><h2 id="tradeHeading"><span data-trade-i18n="heading1">From Saudi.</span><br><em data-trade-i18n="heading2">To the world.</em></h2></div>
+      <p class="trade-intro" data-trade-i18n="intro">Connect your next move to the bigger picture. Explore import and export possibilities, then shape a route around your cargo.</p>
+    </div>
+    <div class="trade-toolbar">
+      <div class="trade-direction" role="group" aria-label="Trade direction"><button type="button" data-trade-direction="export" aria-pressed="true"><span class="trade-arrow">↗</span><span data-trade-i18n="exports">Exports from Saudi</span></button><button type="button" data-trade-direction="import" aria-pressed="false"><span class="trade-arrow">↙</span><span data-trade-i18n="imports">Imports into Saudi</span></button></div>
+      <div class="trade-mode" role="group" aria-label="Transport mode"><button type="button" data-trade-mode="all" aria-pressed="true" data-trade-i18n="all">All connections</button><button type="button" data-trade-mode="sea" aria-pressed="false" data-trade-i18n="sea">Sea</button><button type="button" data-trade-mode="air" aria-pressed="false" data-trade-i18n="air">Air</button><button type="button" data-trade-mode="road" aria-pressed="false" data-trade-i18n="road">Road</button></div>
+    </div>
+    <div class="trade-atlas" id="tradeExplorer" data-direction="export">
+      <div class="trade-map-wrap">
+        <div class="trade-map-caption"><span class="trade-live-dot"></span><span data-trade-i18n="mapLabel">GLOBAL TRADE EXPLORER</span><span class="trade-map-coordinate">24° N / 45° E</span></div>
+        <svg class="trade-map" id="tradeMap" viewBox="0 0 1080 610" role="img" aria-labelledby="tradeMapTitle tradeMapDesc"><title id="tradeMapTitle">Illustrative global trade connections to and from Saudi Arabia</title><desc id="tradeMapDesc">Choose exports or imports and select a market below. Lines illustrate connections, not vessel paths or active services.</desc><defs><radialGradient id="tradeOcean"><stop offset="0" stop-color="#1b3437"/><stop offset="1" stop-color="#0c1b1e"/></radialGradient><pattern id="tradeDots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#71928d" opacity=".18"/></pattern><filter id="tradeGlow"><feGaussianBlur stdDeviation="3"/></filter></defs><rect width="1080" height="610" fill="url(#tradeOcean)"/><rect width="1080" height="610" fill="url(#tradeDots)"/><g id="tradeGraticule"></g><g id="tradeCountries"></g><g id="tradeRoutes"></g><g id="tradeNodes"></g><text id="tradeLoadStatus" x="540" y="305" text-anchor="middle" fill="#91bbb3" font-size="16">Loading the world…</text></svg>
+        <div class="trade-map-bottom"><p><span class="trade-legend-line"></span><span id="tradeLegend">Outbound connections</span><span class="trade-legend-dot"></span><span data-trade-i18n="saudiGateway">Saudi Arabia</span></p><button type="button" class="trade-motion" id="tradeMotion" aria-pressed="false"><span aria-hidden="true">Ⅱ</span><span data-trade-i18n="pause">Pause motion</span></button></div>
+      </div>
+      <aside class="trade-detail" aria-labelledby="tradeMarketName">
+        <div class="trade-detail-top"><span data-trade-i18n="selectedMarket">SELECTED MARKET</span><span id="tradeMarketIndex">01 / 11</span></div>
+        <p id="tradeRegion" class="trade-region">EAST ASIA</p><h3 id="tradeMarketName">China</h3>
+        <div class="trade-journey"><span id="tradeOrigin">Saudi Arabia</span><span class="trade-journey-arrow" id="tradeJourneyArrow" aria-hidden="true">↓</span><span id="tradeDestination">China</span></div>
+        <p class="trade-market-copy" id="tradeMarketCopy">Connect Saudi industrial exports with an East Asian market, with forwarding, documentation and destination handovers scoped together.</p>
+        <dl class="trade-facts"><div><dt data-trade-i18n="connectionType">CONNECTION</dt><dd id="tradeModeDetail">Sea / air enquiry</dd></div><div><dt data-trade-i18n="planningFocus">PLANNING FOCUS</dt><dd id="tradeFocus">Cargo acceptance & destination requirements</dd></div></dl>
+        <button type="button" id="tradeEnquire" class="trade-enquire"><span data-trade-i18n="enquire">Plan this connection</span><span aria-hidden="true">↗</span></button>
+      </aside>
+    </div>
+    <div class="trade-market-bar"><div class="trade-market-heading"><span class="trade-market-label" data-trade-i18n="chooseMarket">EXPLORE A MARKET</span><select id="tradeScope" aria-label="Geographic scope"><option value="world" data-trade-i18n="world">Worldwide</option><option value="regional" data-trade-i18n="regional">GCC &amp; Middle East</option></select></div><div id="tradeMarketList" class="trade-market-list" role="group" aria-label="Select a market"></div></div>
+    <p id="tradeAnnouncement" class="trade-sr" role="status" aria-live="polite"></p>
+    <div class="trade-notes"><p data-trade-i18n="note">Illustrative connections, not live movements or a claim of FLEX offices abroad. Routing, carrier availability and cargo acceptance are confirmed per enquiry.</p><a href="https://saudiexports.gov.sa/ar/Export/Export-and-Market-Access-Guides/Pages/default.aspx" target="_blank" rel="noopener noreferrer" data-trade-i18n="source">Explore Saudi export markets ↗</a></div>
+    <noscript><p class="trade-noscript">Global import and export enquiries: China, India, Southeast Asia, Europe, the United Kingdom, North America, Brazil, South Africa, Australia, the UAE and Jordan. Contact info@scsflex.com to scope your movement.</p></noscript>
+  </div>
+</section>
