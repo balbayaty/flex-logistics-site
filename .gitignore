@@ -11,10 +11,11 @@ Thumbs.db
 .vscode/
 .idea/
 
-# build artefacts (none for static site, but reserved)
+# generated build artefacts
 dist/
 build/
 out/
+.global-build-*/
 .vercel/
 .netlify/
 
@@ -22,3 +23,8 @@ out/
 .env
 .env.*
 !.env.example
+
+# local design verification
+.screenshots/
+.playwright/
+test-results/
