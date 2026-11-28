@@ -194,3 +194,5 @@ html[lang=ar] .precision-edition .document-plate { transform:rotate(3deg); }
 .precision-edition .photo-open{min-width:44px;min-height:44px}
 
 .sp-step-actions .icon{width:17px;height:17px;flex-shrink:0}.sp-previous-icon{transform:rotate(180deg)}html[dir="rtl"] .sp-previous-icon{transform:none}html[dir="rtl"] .sp-next-icon{transform:rotate(180deg)}
+
+.precision-edition .trade-heading-row h2 em{font-family:inherit;font-style:normal;font-weight:600}#spPosition,#galleryIndex,#tradeMarketIndex{direction:ltr;unicode-bidi:isolate}
